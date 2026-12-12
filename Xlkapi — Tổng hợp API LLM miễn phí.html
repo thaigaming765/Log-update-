@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xlkapi — Tổng hợp API LLM miễn phí</title>
+<meta name="claude:search" content="Xlkapi là trang tổng hợp liên kết API LLM miễn phí: 3 danh sách cộng đồng trên GitHub (Awesome Free LLM APIs, Free LLM API Resources, Open Free LLM API) và 8 ô lấy API key trực tiếp từ Google AI Studio, GroqCloud, NVIDIA NIM, OpenRouter, Cerebras, Mistral, Cohere, Cloudflare Workers AI. Giao diện bo tròn màu xanh lá, logo mascot nổi.">
+<style>
+:root{--bg:#f6fbef;--ink:#20331a;--mute:#6b8a5a;--green:#8bdc55;--green2:#5cc63b;--green-d:#3f7a1f;--line:#dcecc6;--card:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a0d;--ink:#eaf6df;--mute:#9fc083;--line:#263a1c;--card:#182311;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a0d;--ink:#eaf6df;--mute:#9fc083;--line:#263a1c;--card:#182311;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+html,body{margin:0;min-height:100%}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+a{color:inherit;text-decoration:none}
+.app{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.top{position:sticky;top:env(safe-area-inset-top,0);z-index:3;display:flex;align-items:center;gap:10px;padding:14px 2px;background:linear-gradient(var(--bg) 70%,transparent)}
+.top img{width:34px;height:34px;object-fit:contain}
+.top b{font-size:18px;letter-spacing:-.01em}
+.top a.gh{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .2s,background .2s}
+.top a.gh:hover{background:var(--card);transform:translateY(-1px)}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 0 18px}
+.hero::before{content:'';position:absolute;top:-10px;left:50%;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(139,220,85,.38),transparent 72%);filter:blur(4px);animation:glow 3.6s ease-in-out infinite;z-index:-1}
+.hero img{width:92px;height:92px;object-fit:contain;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(90,170,40,.4))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(2.5deg)}}
+@keyframes glow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+.hero h1{margin:4px 0 0;font-size:26px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--mute);font-size:14.5px;max-width:420px;line-height:1.5}
+.search{margin:18px auto 6px;max-width:460px;display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;box-shadow:0 8px 24px rgba(40,80,20,.06)}
+.search svg{flex:none;color:var(--mute)}
+.search input{flex:1;border:0;outline:none;background:none;font:inherit;font-size:15px;color:var(--ink)}
+.search input::placeholder{color:#9fb588}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;transition:transform .22s,box-shadow .22s,border-color .22s;opacity:0;animation:in .5s cubic-bezier(.16,1,.3,1) forwards}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.14s}.card:nth-child(3){animation-delay:.23s}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 32px rgba(60,120,20,.14)}
+.card .ic{width:42px;height:42px;flex:none;border-radius:14px;background:#eef9e1;display:grid;place-items:center;color:var(--green-d)}
+:root[data-theme="dark"] .card .ic,@media (prefers-color-scheme:dark){.card .ic{background:#1d2b14}}
+.card .tx{min-width:0;flex:1}
+.card b{display:block;font-size:16px}
+.card .src{font-size:12.5px;color:var(--mute);margin-top:2px}
+.card p{margin:8px 0 0;font-size:13.8px;color:var(--mute);line-height:1.5}
+.card .go{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:.2s}
+.card:hover .go{background:var(--green);border-color:var(--green);color:#143006;transform:rotate(45deg)}
+footer{text-align:center;margin-top:30px;font-size:12.5px;color:var(--mute);line-height:1.6}
+footer b{color:var(--ink)}
+.phead{margin:32px 2px 10px;display:flex;align-items:baseline;gap:8px}
+.phead h2{font-size:15.5px;margin:0;font-weight:700}
+.phead span{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:480px){.grid{grid-template-columns:repeat(3,1fr)}}
+.chip{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;transition:transform .2s,border-color .2s,box-shadow .2s;opacity:0;animation:in .45s cubic-bezier(.16,1,.3,1) forwards}
+.grid .chip:nth-child(1){animation-delay:.02s}.grid .chip:nth-child(2){animation-delay:.07s}.grid .chip:nth-child(3){animation-delay:.12s}.grid .chip:nth-child(4){animation-delay:.17s}.grid .chip:nth-child(5){animation-delay:.22s}.grid .chip:nth-child(6){animation-delay:.27s}.grid .chip:nth-child(7){animation-delay:.32s}.grid .chip:nth-child(8){animation-delay:.37s}
+.chip:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 10px 22px rgba(60,120,20,.12)}
+.chip b{display:block;font-size:14px}
+.chip span{display:block;font-size:11.5px;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <img id="brandImg" src="/_blob/4b6569d21c5b55c6800492b7be896f5b" alt="Xlkapi">
+    <b>Xlkapi</b>
+    <a class="gh" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 11 .6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-11A11.5 11.5 0 0 0 12 .5z"/></svg>
+    </a>
+  </div>
+
+  <main>
+    <div class="hero">
+      <img id="heroImg" src="/_blob/4b6569d21c5b55c6800492b7be896f5b" alt="Xlkapi logo">
+      <h1>Xlkapi</h1>
+      <p>Tổng hợp các danh sách API LLM miễn phí hay nhất trên GitHub — tìm nhanh, dùng ngay, không mất phí.</p>
+    </div>
+
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" placeholder="Tìm trong danh sách…" aria-label="Tìm kiếm">
+    </div>
+
+    <div class="list" id="list">
+      <a class="card" data-k="awesome mnfst free llm apis github list" href="https://github.com/mnfst/awesome-free-llm-apis" target="_blank" rel="noopener">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l2.4 6.9H21l-5.6 4.3 2.1 7-5.5-4.2L6.5 20l2.1-7L3 8.9h6.6z"/></svg></div>
+        <div class="tx">
+          <b>Awesome Free LLM APIs</b>
+          <div class="src">github.com/mnfst/awesome-free-llm-apis</div>
+          <p>Danh sách được cộng đồng tuyển chọn, liệt kê các nhà cung cấp API mô hình ngôn ngữ lớn có gói miễn phí hoặc free tier.</p>
+        </div>
+        <div class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </a>
+
+      <a class="card" data-k="free llm api resources raullenchai github list" href="https://github.com/raullenchai/free-llm-api-resources" target="_blank" rel="noopener">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v16"/></svg></div>
+        <div class="tx">
+          <b>Free LLM API Resources</b>
+          <div class="src">github.com/raullenchai/free-llm-api-resources</div>
+          <p>Kho tổng hợp liên tục cập nhật các dịch vụ, nền tảng cho phép gọi API LLM miễn phí, kèm giới hạn sử dụng của từng nơi.</p>
+        </div>
+        <div class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </a>
+
+      <a class="card" data-k="open free llm api org github repositories" href="https://github.com/orgs/open-free-llm-api/repositories" target="_blank" rel="noopener">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+        <div class="tx">
+          <b>Open Free LLM API</b>
+          <div class="src">github.com/orgs/open-free-llm-api</div>
+          <p>Một tổ chức trên GitHub với nhiều kho mã nguồn mở liên quan tới các API LLM miễn phí để tham khảo và đóng góp.</p>
+        </div>
+        <div class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
+      </a>
+    </div>
+
+    <div class="phead"><h2>Lấy API key trực tiếp</h2><span>· nhà cung cấp chính thức</span></div>
+    <div class="grid">
+      <a class="chip" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener"><b>Google AI Studio</b><span>aistudio.google.com/api-keys</span></a>
+      <a class="chip" href="https://console.groq.com/keys" target="_blank" rel="noopener"><b>GroqCloud Console</b><span>console.groq.com/keys</span></a>
+      <a class="chip" href="https://build.nvidia.com" target="_blank" rel="noopener"><b>NVIDIA NIM</b><span>build.nvidia.com</span></a>
+      <a class="chip" href="https://openrouter.ai" target="_blank" rel="noopener"><b>OpenRouter</b><span>openrouter.ai</span></a>
+      <a class="chip" href="https://cloud.cerebras.ai" target="_blank" rel="noopener"><b>Cerebras Cloud</b><span>cloud.cerebras.ai</span></a>
+      <a class="chip" href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener"><b>Mistral Console</b><span>console.mistral.ai/api-keys</span></a>
+      <a class="chip" href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener"><b>Cohere Dashboard</b><span>dashboard.cohere.com/api-keys</span></a>
+      <a class="chip" href="https://www.cloudflare.com/products/workers-ai" target="_blank" rel="noopener"><b>Cloudflare Workers AI</b><span>cloudflare.com/products/workers-ai</span></a>
+    </div>
+  </main>
+
+  <footer>Xlkapi · tổng hợp liên kết, không lưu trữ hay phát hành lại nội dung của các kho gốc.<br>Nhấn vào thẻ để mở trực tiếp trên GitHub.</footer>
+</div>
+
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')];
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();
+  cards.forEach(c=>{c.style.display=c.dataset.k.includes(v)?'':'none'});
+});
+</script>
+</body>
+</html>
